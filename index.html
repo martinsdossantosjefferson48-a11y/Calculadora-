@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Calculadora Retrô</title>
+  <style>
+    /* Reset e Estilos Gerais */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Courier New', Courier, monospace;
+      user-select: none;
+    }
+
+    body {
+      background-color: #2b2625;
+      background-image: radial-gradient(#3a3331 15%, transparent 16%);
+      background-size: 20px 20px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      padding: 20px;
+    }
+
+    /* Corpo da Calculadora */
+    .calculator {
+      background-color: #d1c7bd;
+      width: 100%;
+      max-width: 360px;
+      padding: 25px 20px;
+      border-radius: 12px 12px 25px 25px;
+      box-shadow: 
+        inset 2px 2px 4px rgba(255, 255, 255, 0.6),
+        inset -4px -4px 6px rgba(0, 0, 0, 0.4),
+        0 20px 30px rgba(0, 0, 0, 0.7);
+      border: 2px solid #9e948a;
+    }
+
+    /* Detalhes Retrô Topo */
+    .brand {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 15px;
+      color: #59524c;
+      font-weight: bold;
+      font-size: 12px;
+      letter-spacing: 1px;
+    }
+
+    .solar-panel {
+      background-color: #3b2820;
+      width: 60px;
+      height: 20px;
+      border: 2px solid #7a6e65;
+      border-radius: 2px;
+      box-shadow: inset 1px 1px 3px rgba(0,0,0,0.8);
+    }
+
+    /* Display LCD */
+    .display-container {
+      background-color: #79947d;
+      padding: 10px;
+      border-radius: 6px;
+      border: 3px solid #4a594d;
+      box-shadow: inset 3px 3px 8px rgba(0, 0, 0, 0.5);
+      margin-bottom: 25px;
+    }
+
+    .display {
+      width: 100%;
+      height: 50px;
+      background-color: #8da891;
+      color: #162418;
+      text-align: right;
+      font-size: 32px;
+      font-weight: bold;
+      line-height: 50px;
+      padding: 0 10px;
+      overflow: hidden;
+      text-shadow: 1px 1px 0px rgba(255, 255, 255, 0.2);
+      border-radius: 3px;
+    }
+
+    /* Grelha de Botões */
+    .buttons {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+
+    /* Estilo dos Botões */
+    button {
+      height: 55px;
+      font-size: 18px;
+      font-weight: bold;
+      color: #333;
+      background-color: #e6dfd5;
+      border: none;
+      border-radius: 6px;
+      box-shadow: 
+        0 5px 0 #a3998e,
+        0 8px 6px rgba(0,0,0,0.3);
+      cursor: pointer;
+      transition: all 0.05s ease;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    button:active {
+      transform: translateY(4px);
+      box-shadow: 
+        0 1px 0 #a3998e,
+        0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    /* Botões Especiais */
+    button.operator {
+      background-color: #4a4a4a;
+      color: #fff;
+      box-shadow: 
+        0 5px 0 #262626,
+        0 8px 6px rgba(0,0,0,0.3);
+    }
+
+    button.operator:active {
+      box-shadow: 
+        0 1px 0 #262626,
+        0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    button.clear {
+      background-color: #c94a36;
+      color: #fff;
+      box-shadow: 
+        0 5px 0 #872f21,
+        0 8px 6px rgba(0,0,0,0.3);
+    }
+
+    button.clear:active {
+      box-shadow: 
+        0 1px 0 #872f21,
+        0 2px 4px rgba(0,0,0,0.3);
+    }
+
+    button.equal {
+      background-color: #d99b26;
+      color: #fff;
+      grid-column: span 2;
+      box-shadow: 
+        0 5px 0 #946815,
+        0 8px 6px rgba(0,0,0,0.3);
+    }
+
+    button.equal:active {
+      box-shadow: 
+        0 1px 0 #946815,
+        0 2px 4px rgba(0,0,0,0.3);
+    }
+  </style>
+</head>
+<body>
+
+  <div class="calculator">
+    <div class="brand">
+      <span>RETRO-80s</span>
+      <div class="solar-panel"></div>
+    </div>
+    
+    <div class="display-container">
+      <div class="display" id="display">0</div>
+    </div>
+
+    <div class="buttons">
+      <button class="clear" onclick="clearDisplay()">AC</button>
+      <button class="operator" onclick="deleteChar()">DEL</button>
+      <button class="operator" onclick="appendCharacter('/')">/</button>
+      <button class="operator" onclick="appendCharacter('*')">×</button>
+
+      <button onclick="appendCharacter('7')">7</button>
+      <button onclick="appendCharacter('8')">8</button>
+      <button onclick="appendCharacter('9')">9</button>
+      <button class="operator" onclick="appendCharacter('-')">-</button>
+
+      <button onclick="appendCharacter('4')">4</button>
+      <button onclick="appendCharacter('5')">5</button>
+      <button onclick="appendCharacter('6')">6</button>
+      <button class="operator" onclick="appendCharacter('+')">+</button>
+
+      <button onclick="appendCharacter('1')">1</button>
+      <button onclick="appendCharacter('2')">2</button>
+      <button onclick="appendCharacter('3')">3</button>
+      <button class="operator" onclick="appendCharacter('.')">.</button>
+
+      <button onclick="appendCharacter('0')">0</button>
+      <button class="equal" onclick="calculate()">=</button>
+    </div>
+  </div>
+
+  <script>
+    const display = document.getElementById('display');
+
+    function appendCharacter(char) {
+      if (display.innerText === '0' || display.innerText === 'Erro') {
+        display.innerText = char;
+      } else {
+        if (display.innerText.length < 10) { // Limita quantidade de dígitos no display
+          display.innerText += char;
+        }
+      }
+    }
+
+    function clearDisplay() {
+      display.innerText = '0';
+    }
+
+    function deleteChar() {
+      if (display.innerText.length === 1 || display.innerText === 'Erro') {
+        display.innerText = '0';
+      } else {
+        display.innerText = display.innerText.slice(0, -1);
+      }
+    }
+
+    function calculate() {
+      try {
+        // Substitui a visualização para execução segura
+        let expression = display.innerText;
+        let result = eval(expression);
+
+        if (!isFinite(result)) {
+          display.innerText = 'Erro';
+          return;
+        }
+
+        // Arredonda para não estourar a tela com dízimas
+        result = Math.round(result * 1000000) / 1000000;
+        display.innerText = result.toString();
+      } catch (error) {
+        display.innerText = 'Erro';
+      }
+    }
+  </script>
+
+</body>
+</html>
